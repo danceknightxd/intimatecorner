@@ -1,112 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>THE INTIMACY CORNER</title>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
-    .widget { 
-      position: relative; 
-      width: 100%; 
-      height: 100%; 
-      cursor: pointer; 
-      display: block; 
-      text-decoration: none;
-      border: 4px solid #8B0000;
-      box-shadow: 
-        0 0 0 2px #ff1a1a,
-        0 0 15px rgba(139, 0, 0, 0.8),
-        inset 0 0 20px rgba(139, 0, 0, 0.3);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    video { 
-      position: absolute; 
-      top: 0; left: 0; 
-      width: 100%; height: 100%; 
-      object-fit: cover; 
-      pointer-events: none; 
-    }
-    .title {
-      position: absolute;
-      top: 36%;
-      left: 0;
-      right: 0;
-      text-align: center;
-      font-family: 'Caveat', cursive;
-      font-size: clamp(2.4rem, 11vw, 3.6rem);
-      font-weight: 700;
-      color: #ff2222;
-      text-shadow: 
-        0 0 6px #ff0000,
-        0 0 14px #ff0000,
-        0 0 22px #ff2222;
-      z-index: 2;
-      line-height: 1.05;
-      pointer-events: none;
-      letter-spacing: 1px;
-      animation: handwritten 4s ease-in-out infinite;
-    }
-    @keyframes handwritten {
-      0% { opacity: 0; transform: translateY(8px) rotate(-3deg); }
-      15% { opacity: 1; transform: translateY(0) rotate(-1.5deg); }
-      70% { opacity: 1; transform: translateY(0) rotate(-1.5deg); }
-      100% { opacity: 0; transform: translateY(-6px) rotate(1deg); }
-    }
-    .btn {
-      position: absolute;
-      top: 58%;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #00e8ff;
-      color: #111;
-      font-family: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
-      font-size: clamp(0.9rem, 4.5vw, 1.1rem);
-      font-weight: 900;
-      padding: 0.5em 1.5em;
-      border-radius: 7px;
-      box-shadow: 0 0 12px #00e8ff, 0 0 24px rgba(0,232,255,0.5);
-      white-space: nowrap;
-      z-index: 2;
-      letter-spacing: 0.5px;
-      pointer-events: none;
-      transition: all 0.2s ease;
-    }
-    .widget:hover .btn {
-      background: #ffffff;
-      box-shadow: 0 0 16px #00e8ff, 0 0 32px rgba(0,232,255,0.7);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE INTIMACY CORNER | ProjectDLab</title>
+<meta name="description" content="THE INTIMACY CORNER on ProjectDLab. Click here to enter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,800;1,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#12040a}
+*{box-sizing:border-box}
+.wrap{position:fixed;top:0;left:0;right:0;bottom:0;background:#12040a url("IMG_6277.jpeg") center/cover no-repeat}
+.wrap video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-transform:translateZ(0);transform:translateZ(0)}
+.shade{position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at center,rgba(10,2,6,.32) 0%,rgba(10,2,6,.7) 100%);pointer-events:none}
+a.cover{position:absolute;top:0;left:0;right:0;bottom:0;z-index:3;display:block;-webkit-tap-highlight-color:transparent}
+.mid{position:absolute;top:0;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px;pointer-events:none}
+h1{margin:0;font-family:'Playfair Display',Georgia,serif;font-weight:800;text-transform:uppercase;letter-spacing:.12em;line-height:1.05;font-size:clamp(20px,5.4vw,50px);color:#ff1f3a;-webkit-text-stroke:4px rgba(10,2,6,.9);paint-order:stroke fill;text-shadow:0 0 14px rgba(255,31,58,.5),0 2px 5px rgba(0,0,0,.95)}
+.hand{position:relative;display:inline-block;margin-top:clamp(6px,1.6vw,16px);font-family:'Caveat','Segoe Script','Bradley Hand',cursive;font-weight:700;font-size:clamp(30px,8vw,70px);line-height:1;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.85);padding:0 .1em}
+.hand .txt{display:inline-block;-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);animation:write 5.2s ease-in-out infinite}
+.hand svg{position:absolute;left:0;bottom:-.18em;width:100%;height:.35em;overflow:visible}
+.hand path{fill:none;stroke:#ff1f3a;stroke-width:4;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:under 5.2s ease-in-out infinite}
+@keyframes write{
+ 0%{-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);opacity:1}
+ 45%{-webkit-clip-path:inset(-20% 0 -20% 0);clip-path:inset(-20% 0 -20% 0);opacity:1}
+ 88%{-webkit-clip-path:inset(-20% 0 -20% 0);clip-path:inset(-20% 0 -20% 0);opacity:1}
+ 95%{-webkit-clip-path:inset(-20% 0 -20% 0);clip-path:inset(-20% 0 -20% 0);opacity:0}
+ 96%{-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);opacity:0}
+ 100%{-webkit-clip-path:inset(-20% 100% -20% 0);clip-path:inset(-20% 100% -20% 0);opacity:0}
+}
+@keyframes under{
+ 0%,40%{stroke-dashoffset:420;opacity:1}
+ 62%{stroke-dashoffset:0;opacity:1}
+ 88%{stroke-dashoffset:0;opacity:1}
+ 95%{stroke-dashoffset:0;opacity:0}
+ 100%{stroke-dashoffset:420;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .hand .txt{animation:none;-webkit-clip-path:none;clip-path:none}
+ .hand path{animation:none;stroke-dashoffset:0}
+}
+</style>
 </head>
 <body>
-  <a class="widget" href="https://projectdlab.blogspot.com/p/the-intimacy-corner.html" target="_blank" rel="noopener">
-    <video id="vid" autoplay muted loop playsinline webkit-playsinline preload="auto">
-      <source src="https://raw.githubusercontent.com/danceknightxd/intimatecorner/main/generated_video%20(6)_clean.mp4" type="video/mp4">
-    </video>
-    <div class="title">THE INTIMACY CORNER</div>
-    <div class="btn">CLICK HERE</div>
-  </a>
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var video = document.getElementById('vid');
-      if (video) {
-        video.muted = true;
-        video.playsInline = true;
-        video.setAttribute('playsinline', '');
-        video.setAttribute('webkit-playsinline', '');
-        var p = video.play();
-        if (p !== undefined) {
-          p.catch(function() {
-            document.body.addEventListener('touchstart', function() {
-              video.play();
-            }, { once: true });
-          });
-        }
-      }
-    });
-  </script>
+<div class="wrap">
+<video id="v" muted loop playsinline webkit-playsinline autoplay preload="auto" poster="IMG_6277.jpeg" aria-hidden="true" tabindex="-1" disablepictureinpicture>
+<source src="banner.mp4" type="video/mp4">
+<source src="generated_video%20(6)_clean.mp4" type="video/mp4">
+<source src="https://raw.githubusercontent.com/danceknightxd/intimatecorner/main/generated_video%20(6)_clean.mp4" type="video/mp4">
+</video>
+<div class="shade"></div>
+<div class="mid">
+<h1>The Intimacy Corner</h1>
+<div class="hand"><span class="txt">Click here</span>
+<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 40 4, 80 18, 120 9 S 180 7, 196 11"/></svg>
+</div>
+</div>
+<a class="cover" href="https://projectdlab.blogspot.com/p/the-intimacy-corner.html" target="_top" aria-label="Enter The Intimacy Corner"></a>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('v'); if(!v) return;
+  v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+  function go(){ var p=v.play&&v.play(); if(p&&p.catch){p.catch(function(){});} }
+  go();
+  v.addEventListener('loadeddata',go);
+  v.addEventListener('canplay',go);
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) go(); });
+  window.addEventListener('pageshow',go);
+  ['touchstart','click','scroll'].forEach(function(ev){ window.addEventListener(ev,go,{once:true,passive:true}); });
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.pause(); }
+})();
+</script>
 </body>
 </html>
